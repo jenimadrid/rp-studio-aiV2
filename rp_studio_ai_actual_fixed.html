@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100c1c">
+<title>RP Studio AI — Roblox Story Creator</title>
+<style>
+:root{--bg:#100c1c;--panel:#1b1529;--panel2:#241c35;--line:#342849;--text:#f6f1ff;--muted:#b8abc9;--pink:#ef72d3;--purple:#a78bfa;--cyan:#7ee7ff;--green:#7ee6b2;--danger:#ff9caa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#38214d 0,transparent 60%),var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;color:#150c20;font-weight:750;background:linear-gradient(100deg,var(--pink),var(--purple))}button.secondary{background:#302443;color:var(--text);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button:disabled{opacity:.55;cursor:wait}
+header{max-width:1200px;margin:auto;padding:20px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #342849}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#ef72d3,#9674ff);font-size:22px}.brand strong{font-size:19px;letter-spacing:.3px}.brand small{display:block;color:var(--muted)}
+.wrap{max-width:1200px;margin:24px auto;padding:0 16px}.hero{padding:25px 0 20px}.hero h1{font-size:clamp(27px,5vw,40px);margin:0 0 8px;letter-spacing:-.8px}.hero p{color:var(--muted);margin:0;max-width:750px;line-height:1.6}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}.card{background:linear-gradient(180deg,#1d172b,#191323);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 12px 35px #0002}.card h2,.card h3{margin:0 0 13px}.card h2{font-size:18px}.formrow{margin:12px 0}.formrow label{display:block;font-size:13px;color:#d7cce6;margin-bottom:6px}.formrow input,.formrow select,.formrow textarea{width:100%;background:#100c1c;border:1px solid #3a2b50;border-radius:11px;color:var(--text);padding:11px;outline:none}.formrow textarea{min-height:116px;resize:vertical;line-height:1.5}.formrow input:focus,.formrow select:focus,.formrow textarea:focus{border-color:var(--purple)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checks{display:flex;flex-wrap:wrap;gap:8px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 10px;background:#171124;color:var(--muted);font-size:12px}
+#generate{width:100%;margin-top:7px;padding:14px}.hint{color:var(--muted);font-size:12px;line-height:1.5;margin:10px 0 0}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:0 0 13px}.dot{width:8px;height:8px;background:#777;border-radius:50%}.dot.ok{background:var(--green)}.dot.busy{background:var(--pink);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.35}}
+.empty{padding:35px 14px;text-align:center;border:1px dashed #47345e;border-radius:15px;color:var(--muted)}.empty .big{font-size:40px;margin-bottom:8px}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:10px;margin-bottom:12px}.tab{white-space:nowrap;padding:9px 12px;background:#211832;color:var(--muted);border:1px solid var(--line);border-radius:10px}.tab.active{color:#fff;border-color:#a78bfa;background:#392650}
+.output{white-space:pre-wrap;line-height:1.65;word-wrap:break-word;color:#eee6f8}.output h3{color:#f5a9e7}.section{background:#130e20;border:1px solid #322443;border-radius:13px;padding:14px;margin:10px 0}.scenehead{display:flex;justify-content:space-between;align-items:center;gap:8px}.scenehead h3{margin:0;font-size:16px}.scene p{margin:7px 0;color:#d8cce8}.scene label{color:#c4a5ff;font-size:12px;font-weight:700}.scene .dialogue{border-left:2px solid #e779cf;padding-left:10px;margin:9px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.small{padding:7px 10px;font-size:12px;border-radius:9px}
+.keybox{display:none;background:#2d203f;border:1px solid #745a99;padding:13px;border-radius:13px;margin-bottom:14px}.keybox.show{display:block}.keybox p{margin:0 0 8px;color:var(--muted);font-size:13px}
+footer{max-width:1200px;margin:25px auto;padding:16px;color:var(--muted);font-size:12px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.brand small{font-size:11px}header{padding:15px}.wrap{margin:14px auto}.card{padding:14px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">🎬</div><div><strong>RP STUDIO AI</strong><small>Roblox roleplay story production</small></div></div><button class="secondary" id="keyToggle">⚙️ AI Settings</button></header>
+<main class="wrap">
+<section class="hero"><h1>Turn your story idea into an episode.</h1><p>Generate original Roblox roleplay stories, character bibles, scenes, dialogue, video prompts, and a YouTube publishing pack with AI.</p></section>
+<div class="keybox" id="keybox"><p>Connect your Gemini API key. It is stored in this browser session only and sent directly to Google's API. Do not use this on a public/shared device.</p><div class="formrow"><label>Gemini API Key</label><input type="password" id="apikey" placeholder="Paste API key here"></div><div class="actions"><button id="saveKey">Connect AI</button><button class="ghost" id="clearKey">Clear key</button><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:#c9a8ff;align-self:center">Get a key ↗</a></div></div>
+<div class="grid">
+<aside class="card"><h2>Episode Builder</h2>
+<div class="formrow"><label>Story idea / premise</label><textarea id="idea" placeholder="Example: A poor transfer student joins a rich Roblox school. She hides that she is the owner's daughter. A bully exposes a secret..."></textarea></div>
+<div class="two"><div class="formrow"><label>Genre</label><select id="genre"><option>School Drama</option><option>Romance</option><option>Family Drama</option><option>Mystery</option><option>Horror</option><option>Comedy</option><option>Rich vs Poor</option><option>Friendship</option><option>Fantasy</option><option>Crime Mystery (fiction)</option></select></div><div class="formrow"><label>Language</label><select id="language"><option>English</option><option>Taglish</option><option>Filipino</option></select></div></div>
+<div class="two"><div class="formrow"><label>Episode duration</label><select id="duration"><option>3 minutes</option><option selected>5 minutes</option><option>8 minutes</option><option>10 minutes</option><option>15 minutes</option></select></div><div class="formrow"><label>Scene count</label><select id="scenes"><option>6 scenes</option><option selected>8 scenes</option><option>10 scenes</option><option>12 scenes</option></select></div></div>
+<div class="formrow"><label>Characters</label><select id="chars"><option>4 characters</option><option selected>6 characters</option><option>8 characters</option><option>10 characters</option></select></div>
+<div class="formrow"><label>Story style</label><select id="style"><option>Cinematic and emotional</option><option>Fast-paced viral drama</option><option>Funny and chaotic</option><option>Suspenseful cliffhanger</option><option>Heartwarming</option><option>Dark mystery</option></select></div>
+<div class="formrow"><label>Extra instructions (optional)</label><input id="extra" placeholder="Twist ending, no narrator, slow-burn romance..."></div>
+<button id="generate">✨ Generate Full Episode with AI</button><p class="hint">AI output can take up to a minute. Generation uses your connected Gemini API key.</p>
+<div class="actions"><button class="secondary small" id="saveProject">💾 Save episode</button><button class="ghost small" id="loadProject">📂 Load saved</button><button class="ghost small" id="newProject">New story</button></div>
+</aside>
+<section class="card"><div class="status"><span class="dot" id="dot"></span><span id="status">AI not connected. Open AI Settings to connect your key.</span></div>
+<div id="workspace"><div class="empty"><div class="big">🪄</div><b>Your episode workspace is ready.</b><p>Connect AI, enter a story premise, and generate your first episode.</p></div></div>
+</section></div></main>
+<footer>RP Studio AI · Personal creator tool. This app generates text/story assets; it does not render video clips. API use is subject to Gemini availability, quotas, and Google terms.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let apiKey=sessionStorage.getItem("rp_gemini_key")||"", episode=null, activeTab="script";
+const model="gemini-3.8-flash";
+function setStatus(msg,type=""){ $("status").textContent=msg;$("dot").className="dot "+type}
+function showKey(){ $("keybox").classList.toggle("show")}
+$("keyToggle").onclick=showKey;
+$("saveKey").onclick=()=>{const k=$("apikey").value.trim();if(!k){alert("Paste your API key first.");return}apiKey=k;sessionStorage.setItem("rp_gemini_key",k);$("keybox").classList.remove("show");setStatus("Gemini AI connected in this session.","ok")};
+$("clearKey").onclick=()=>{apiKey="";sessionStorage.removeItem("rp_gemini_key");$("apikey").value="";setStatus("AI key cleared.")};
+if(apiKey)setStatus("Gemini AI key is connected for this session.","ok");
+const promptFor=()=>`You are an expert YouTube Roblox roleplay writer and video production planner. Create an original, engaging episode blueprint. The result MUST be valid JSON only, no markdown fences, matching this schema:
+{
+"title":"Episode title",
+"hook":"Opening 10-20 seconds, spoken/action hook",
+"logline":"One sentence",
+"thumbnailConcept":"Composition, expression, text idea",
+"characters":[{"name":"","role":"","appearance":"","personality":"","voiceStyle":"","secretOrArc":""}],
+"scenes":[{"number":1,"title":"","location":"","durationSeconds":60,"visualAction":"","cameraDirection":"","dialogue":[{"speaker":"","line":"","emotion":""}],"narration":"","videoPrompt":"","soundDesign":"","transition":""}],
+"endingCliffhanger":"",
+"youtube":{"titles":["","",""],"description":"","hashtags":[""],"tags":[""]},
+"continuityNotes":""
+}
+Keep dialogue natural and suitable for the chosen language. For Roblox video prompts, describe blocky Roblox avatars and Roblox environment, clear character appearance, action, camera movement, lighting, and composition. Ensure scenes connect logically, keep character descriptions consistent, include a strong opening hook, rising conflict, a satisfying payoff and cliffhanger if appropriate. Do not claim to create actual video. Create exactly the requested number of scenes and characters. Each scene must include useful dialogue and a detailed videoPrompt. For the specified duration, target a realistic narration/dialogue length and scene pacing.
+USER DETAILS:
+Premise: ${$("idea").value}
+Genre: ${$("genre").value}
+Language: ${$("language").value}
+Duration: ${$("duration").value}
+Scene count: ${$("scenes").value}
+Characters: ${$("chars").value}
+Style: ${$("style").value}
+Additional instructions: ${$("extra").value||"None"}`;
+async function generate(){
+if(!apiKey){$("keybox").classList.add("show");setStatus("Connect a Gemini API key first.");return}
+if(!$("idea").value.trim()){alert("Write your story idea first.");$("idea").focus();return}
+$("generate").disabled=true;setStatus("AI is writing your episode... this may take a little.","busy");
+$("workspace").innerHTML='<div class="empty"><div class="big">✨</div><b>Writing your episode…</b><p>Building characters, story beats, scenes, dialogue, and video prompts.</p></div>';
+try{
+const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:promptFor()}]}],generationConfig:{responseMimeType:"application/json"}})});
+const data=await res.json();
+if(!res.ok)throw new Error(data.error?.message||"Gemini API request failed.");
+let text=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"";
+episode=JSON.parse(text);activeTab="script";render();setStatus("Episode generated successfully by Gemini AI.","ok");
+}catch(e){$("workspace").innerHTML='<div class="empty"><b>Generation failed.</b><p>'+escapeHtml(e.message)+'</p><p>Check your API key, quota, internet connection, and model access.</p></div>';setStatus("Generation error: "+e.message)}
+finally{$("generate").disabled=false}
+}
+$("generate").onclick=generate;
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function copy(text){navigator.clipboard.writeText(text).then(()=>setStatus("Copied to clipboard.","ok")).catch(()=>{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();setStatus("Copied.","ok")})}
+function sceneScript(s){return `SCENE ${s.number}: ${s.title}\nLocation: ${s.location}\nAction: ${s.visualAction}\nCamera: ${s.cameraDirection}\n${(s.dialogue||[]).map(d=>`${d.speaker} (${d.emotion}): ${d.line}`).join("\n")}\nNarration: ${s.narration||""}\nSound: ${s.soundDesign||""}\nTransition: ${s.transition||""}`}
+function render(){
+if(!episode)return;
+let tabs=[["script","Full Script"],["storyboard","Storyboard"],["characters","Characters"],["prompts","Video Prompts"],["youtube","YouTube Pack"]];
+let content="";
+if(activeTab==="script")content=`<h2>${escapeHtml(episode.title)}</h2><div class="section"><b>Hook</b><p>${escapeHtml(episode.hook)}</p><b>Logline</b><p>${escapeHtml(episode.logline)}</p><b>Cliffhanger / ending</b><p>${escapeHtml(episode.endingCliffhanger)}</p></div>`+(episode.scenes||[]).map(s=>`<div class="section"><h3>Scene ${s.number}: ${escapeHtml(s.title)}</h3><p><b>Location:</b> ${escapeHtml(s.location)} · <b>Approx:</b> ${s.durationSeconds||""} sec</p><p>${escapeHtml(s.visualAction)}</p><p><b>Camera:</b> ${escapeHtml(s.cameraDirection)}</p>${(s.dialogue||[]).map(d=>`<p class="dialogue"><b>${escapeHtml(d.speaker)} (${escapeHtml(d.emotion)}):</b> ${escapeHtml(d.line)}</p>`).join("")}<p><b>Narration:</b> ${escapeHtml(s.narration||"—")}</p><p><b>Sound:</b> ${escapeHtml(s.soundDesign||"—")}</p></div>`).join("");
+if(activeTab==="storyboard")content=(episode.scenes||[]).map(s=>`<div class="section scene"><div class="scenehead"><h3>${s.number}. ${escapeHtml(s.title)}</h3><button class="secondary small" onclick="copyScene(${s.number-1},'all')">Copy scene</button></div><p><label>LOCATION</label><br>${escapeHtml(s.location)}</p><p><label>ACTION</label><br>${escapeHtml(s.visualAction)}</p><p><label>CAMERA</label><br>${escapeHtml(s.cameraDirection)}</p><p><label>DIALOGUE</label></p>${(s.dialogue||[]).map(d=>`<p class="dialogue"><b>${escapeHtml(d.speaker)}:</b> ${escapeHtml(d.line)} <small>(${escapeHtml(d.emotion)})</small></p>`).join("")}<p><label>NARRATION</label><br>${escapeHtml(s.narration||"")}</p><p><label>SOUND</label><br>${escapeHtml(s.soundDesign||"")}</p></div>`).join("");
+if(activeTab==="characters")content=(episode.characters||[]).map(c=>`<div class="section"><h3>${escapeHtml(c.name)} — ${escapeHtml(c.role)}</h3><p><b>Appearance:</b> ${escapeHtml(c.appearance)}</p><p><b>Personality:</b> ${escapeHtml(c.personality)}</p><p><b>Voice:</b> ${escapeHtml(c.voiceStyle)}</p><p><b>Arc/secret:</b> ${escapeHtml(c.secretOrArc)}</p></div>`).join("")+`<div class="section"><b>Continuity</b><p>${escapeHtml(episode.continuityNotes||"")}</p></div>`;
+if(activeTab==="prompts")content=(episode.scenes||[]).map(s=>`<div class="section"><h3>Scene ${s.number} — ${escapeHtml(s.title)}</h3><p class="output">${escapeHtml(s.videoPrompt)}</p><button class="secondary small" onclick="copyPrompt(${s.number-1})">Copy video prompt</button></div>`).join("");
+if(activeTab==="youtube")content=`<div class="section"><h3>Title ideas</h3>${(episode.youtube?.titles||[]).map(t=>`<p>• ${escapeHtml(t)} <button class="ghost small" onclick='copy(${JSON.stringify(t)})'>Copy</button></p>`).join("")}</div><div class="section"><h3>Description</h3><p class="output">${escapeHtml(episode.youtube?.description)}</p><button class="secondary small" onclick="copy(episode.youtube.description)">Copy description</button></div><div class="section"><h3>Hashtags</h3><p>${escapeHtml((episode.youtube?.hashtags||[]).join(" "))}</p><button class="secondary small" onclick='copy(episode.youtube.hashtags.join(" "))'>Copy hashtags</button></div><div class="section"><h3>Tags</h3><p>${escapeHtml((episode.youtube?.tags||[]).join(", "))}</p><button class="secondary small" onclick='copy(episode.youtube.tags.join(", "))'>Copy tags</button></div><div class="section"><h3>Thumbnail concept</h3><p>${escapeHtml(episode.thumbnailConcept)}</p><button class="secondary small" onclick="copy(episode.thumbnailConcept)">Copy concept</button></div>`;
+$("workspace").innerHTML=`<div class="actions"><button class="secondary small" onclick="copy(JSON.stringify(episode,null,2))">Copy entire episode JSON</button><button class="secondary small" onclick="downloadEpisode()">Download .json</button></div><div class="tabs">${tabs.map(t=>`<button class="tab ${activeTab===t[0]?"active":""}" onclick="activeTab='${t[0]}';render()">${t[1]}</button>`).join("")}</div>${content}`;
+}
+window.copyScene=(idx)=>copy(sceneScript(episode.scenes[idx]));window.copyPrompt=(idx)=>copy(episode.scenes[idx].videoPrompt);
+window.downloadEpisode=()=>{const blob=new Blob([JSON.stringify(episode,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(episode.title||"roblox-episode").replace(/[^\w-]+/g,"_")+".json";a.click();URL.revokeObjectURL(a.href)};
+$("saveProject").onclick=()=>{if(!episode){alert("Generate an episode first.");return}const arr=JSON.parse(localStorage.getItem("rp_projects")||"[]");arr.unshift({savedAt:new Date().toISOString(),idea:$("idea").value,episode});localStorage.setItem("rp_projects",JSON.stringify(arr.slice(0,20)));setStatus("Saved locally in this browser.","ok")};
+$("loadProject").onclick=()=>{const arr=JSON.parse(localStorage.getItem("rp_projects")||"[]");if(!arr.length){alert("No saved episodes yet.");return}let choices=arr.map((x,i)=>`${i+1}. ${x.episode.title} (${new Date(x.savedAt).toLocaleString()})`).join("\n");let pick=prompt("Enter saved episode number:\n"+choices);let n=Number(pick)-1;if(n>=0&&n<arr.length){episode=arr[n].episode;$("idea").value=arr[n].idea||"";render();setStatus("Saved episode loaded.","ok")}};
+$("newProject").onclick=()=>{episode=null;$("idea").value="";$("workspace").innerHTML='<div class="empty"><div class="big">🪄</div><b>Ready for your next story.</b></div>';setStatus("New episode workspace.")};
+</script></body></html>
